@@ -1,0 +1,66 @@
+ ** özet olarak  
+
+## 🔹 English Explanation
+
+In your project, the architecture will be structured like this:
+
+1. **Nest.js Backend + Better Auth**
+
+   * Better Auth will be integrated into the **Nest.js Auth Service**.
+   * Both **web (Next.js)** and **mobile (React Native Expo)** clients will use the same authentication system.
+   * Supported login methods: Email/Password, OTP, Social Login (Google, Facebook, Apple), Guest Login.
+   * Nest.js will also implement **RBAC (role-based access control)** with roles like `admin`, `editor`, `author`, and `user`.
+
+2. **Next.js Admin Panel**
+
+   * The admin panel will be built as a separate dashboard in Next.js (`/admin`).
+   * It will connect to the **Admin API** of the Nest.js backend.
+   * Authorization will be enforced by Better Auth, so only users with the `admin` role can access it.
+   * The panel will handle user management, IP bans, content moderation/approval, and other control mechanisms.
+
+3. **React Native Expo Mobile App**
+
+   * The mobile app will also rely on the **Nest.js Auth Service** powered by Better Auth.
+   * Login/Register requests will return an auth token (JWT/Session), which will be securely stored on the device using `SecureStore` or `AsyncStorage`.
+   * Once logged in, the user will consume feed, notifications, favorites, etc., with this token.
+   * Push notifications will be integrated through FCM/APNS and synchronized with the backend.
+
+👉 In summary: **Better Auth will act as the single identity provider**, Nest.js will serve as the unified backend, and Next.js admin will be the control center.
+
+---
+
+İstersen şimdi sana bunun bir **“akış diyagramını”** (kullanıcı → mobil/web → Nest.js → Better Auth → admin kontrol) görselleştirebilirim.
+Bunu ister misin?
+
+
+---
+
+## 🔹 Türkçe Açıklama
+
+Senin projende mimari şu şekilde şekillenecek:
+
+1. **Nest.js Backend + Better Auth**
+
+   * Better Auth, **Nest.js’in Auth Service** içine entegre edilecek.
+   * Böylece hem **web (Next.js)** hem de **mobil (React Native Expo)** istemciler aynı auth sistemini kullanacak.
+   * Kullanıcı giriş yöntemleri: Email/Password, OTP, Social Login (Google, Facebook, Apple), Guest Login.
+   * Nest.js tarafında ayrıca **RBAC (role-based access control)** tanımlanacak (örneğin: admin, editor, author, user).
+
+2. **Next.js Admin Paneli**
+
+   * Admin paneli, Next.js üzerinde ayrı bir dashboard olacak (`/admin`).
+   * Bu panel Nest.js backend’in **Admin API**’sine bağlanacak.
+   * Yetkilendirme Better Auth tarafından sağlanacak, sadece `admin` rolündeki kullanıcılar bu paneli görebilecek.
+   * Buradan kullanıcı yönetimi, IP ban, içerik onayı gibi kontrol mekanizmaları çalışacak.
+
+3. **React Native Expo Mobil Uygulama**
+
+   * Mobil uygulama da yine Nest.js backend’in **Auth Service**’ini kullanacak.
+   * Login/Register işlemlerinde Better Auth token (JWT/Session) dönecek, mobil cihazda `SecureStore/AsyncStorage` içinde saklanacak.
+   * Kullanıcı giriş yaptıktan sonra feed, bildirimler, favoriler gibi tüm işlemleri bu token ile yapacak.
+   * Push notification için FCM/APNS entegrasyonu olacak, backend ile senkronize çalışacak.
+
+👉 Özet: **Better Auth tek kimlik sağlayıcı olacak**, Nest.js tüm platformlara ortak backend, Next.js admin paneli ise kontrol merkezi görevini 
+üstlenecek.
+
+---
